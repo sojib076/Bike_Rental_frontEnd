@@ -2,22 +2,19 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
     container: {
       center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
+      padding: { DEFAULT: "1.25rem", lg: "2rem" },
+      screens: { "2xl": "1320px" },
     },
     extend: {
+      fontFamily: {
+        sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        display: ["'Space Grotesk'", "Inter", "system-ui", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -52,13 +49,18 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        'dark-background': '#121212', // or your preferred dark background color
-        'primary-dark': '#BB86FC',
+        "dark-background": "#121212",
+        "primary-dark": "#BB86FC",
       },
       borderRadius: {
+        xl: "calc(var(--radius) + 4px)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        soft: "0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12)",
+        glow: "0 10px 40px -10px hsl(var(--primary) / 0.55)",
       },
       keyframes: {
         "accordion-down": {
@@ -69,31 +71,27 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-       
-          fadeIn: {
-            '0%': { opacity: 0, transform: 'translateY(-10px)' },
-            '100%': { opacity: 1, transform: 'translateY(0)' },
-          },
-          fadeOut: {
-            '0%': { opacity: 1, transform: 'translateY(0)' },
-            '100%': { opacity: 0, transform: 'translateY(-10px)' },
-          },
+        fadeIn: {
+          "0%": { opacity: 0, transform: "translateY(-10px)" },
+          "100%": { opacity: 1, transform: "translateY(0)" },
         },
-        animation: {
-          fadeIn: 'fadeIn 0.5s ease-out forwards',
-          fadeOut: 'fadeOut 0.5s ease-out forwards',
+        fadeOut: {
+          "0%": { opacity: 1, transform: "translateY(0)" },
+          "100%": { opacity: 0, transform: "translateY(-10px)" },
         },
-        
-      
-    },
-
-    
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-12px)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        fadeIn: "fadeIn 0.5s ease-out forwards",
+        fadeOut: "fadeOut 0.5s ease-out forwards",
+        float: "float 6s ease-in-out infinite",
       },
-    
-  
+    },
+  },
   plugins: [require("tailwindcss-animate")],
 };

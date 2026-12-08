@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { FaCog, FaMotorcycle, FaRegCalendarAlt, FaTachometerAlt } from "react-icons/fa";
+import { ArrowUpRight, Calendar, Gauge, Settings2, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export interface BikeCardProps {
@@ -28,88 +28,70 @@ const BikeCard: FC<BikeCardProps> = ({
   maxSpeed,
   price,
 }) => {
+  const available = quantity > 0;
 
-
+  const specs = [
+    { icon: Tag, label: "Brand", value: brand },
+    { icon: Settings2, label: "Model", value: model },
+    { icon: Calendar, label: "Year", value: year },
+    { icon: Gauge, label: "Engine", value: `${maxSpeed} cc` },
+  ];
 
   return (
-    <div className="relative lg:max-w-[420px] pb-2 lg:h-[550px] bg-black cursor-pointer lg:p-5 px-3 
-    border border-gray-800 dark:border-gray-700
-     rounded-lg shadow-lg 
-     transition-transform duration-300 
-     transform hover:scale-105
-    
-    ">
-      <div className="grid grid-cols-1 items-center px-5 pt-1">
-        <h1 className="text-white dark:text-gray-100 lg:text-xl text-sm font-extrabold">{bikeName}</h1>
-      </div>
-      <div className="relative my-2 overflow-hidden">
-        <img src={imgageurl} alt={bikeName} className=" 
-        w-full h-[180px] object-cover rounded-lg 
-        shadow-lg transition-transform duration-300 transform hover:scale-105
-        
-        " />
-        <div className={`absolute top-[10%] right-[-65px] transform rotate-45 text-white text-sm font-bold py-2 px-20 text-center ${quantity > 0 ? 'bg-green-600' : 'bg-red-600'}`}>
-          {quantity > 1 ? 'Available' : 'Not Available'}
-        </div>
-      </div>
-      <p className="text-white dark:text-gray-300 lg:hidden">
-        {description.length > 35 ? description.substring(0, 35) + '...' : description}
-      </p>
-      <p className="text-white dark:text-gray-300 lg:flex hidden">
-        {description.length > 50 ? description.substring(0, 50) + '...' : description}
-      </p>
-      <div className="bg-black  text-white dark:bg-gray-800 dark:text-gray-300 mt-2 
-        p-5
-      ">
-        <div className="grid grid-cols-2 gap-4">
-          <div className="grid grid-cols-4 items-center">
-            <FaMotorcycle className="text-red-600 text-xl mr-2" />
-            <div className="ml-[-10px]">
-              <p className="font-bold text-white dark:text-gray-100">{brand}</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm">Brand</p>
-            </div>
-          </div>
-          <div className="flex items-center">
-            <FaCog className="text-red-600 text-xl mr-3" />
-            <div>
-              <p className="font-bold text-white dark:text-gray-100">{model}</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm">Model</p>
-            </div>
-          </div>
-          <div className="flex items-center">
-            <FaRegCalendarAlt className="text-red-600 text-xl mr-3" />
-            <div>
-              <p className="font-bold text-white dark:text-gray-100">{year}</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm">Year</p>
-            </div>
-          </div>
-          <div className="flex items-center">
-            <FaTachometerAlt className="text-red-600 text-xl mr-3" />
-            <div>
-              <p className="font-bold text-white dark:text-gray-100">{maxSpeed}</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm">CC</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <hr className=" mt-1 rounded-full border-gray-200 dark:border-gray-700" />
-      <div className="bg-black dark:bg-gray-800 text-white dark:text-gray-300 p-4 grid grid-cols-2 items-center">
-        <div>
-          <p className="text-gray-400 dark:text-gray-500 text-xs">Hourly Price</p>
-          <p className="text-2xl font-bold">${price}</p>
-          <p className="text-red-600 text-sm">Price can be changed</p>
-        </div>
-        <Link
-          to={`/bike/${id}`}
-
-          className="bg-green-600 hover:bg-green-700 text-center text-sm font-bold py-2 px-4 rounded-lg transition-colors duration-300"
+    <Link
+      to={`/bike/${id}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+        <img
+          src={imgageurl}
+          alt={bikeName}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <span
+          className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-md ${
+            available ? "bg-emerald-500/90 text-white" : "bg-zinc-900/80 text-zinc-200"
+          }`}
         >
-          View Details
-        </Link>
+          <span className={`h-1.5 w-1.5 rounded-full ${available ? "bg-white" : "bg-red-400"}`} />
+          {available ? "Available" : "Unavailable"}
+        </span>
+        <span className="absolute bottom-3 right-3 rounded-full bg-white/95 px-3 py-1 text-sm font-bold text-zinc-900 shadow">
+          ${price}
+          <span className="text-xs font-medium text-zinc-500">/hr</span>
+        </span>
       </div>
 
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-lg font-semibold leading-tight text-card-foreground">{bikeName}</h3>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
+        </div>
+        <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{description}</p>
 
-    </div>
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          {specs.map(({ icon: Icon, label, value }) => (
+            <div key={label} className="flex items-center gap-2.5 rounded-xl bg-muted/60 px-3 py-2">
+              <Icon className="h-4 w-4 shrink-0 text-primary" />
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</p>
+                <p className="truncate text-sm font-semibold text-card-foreground">{value}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-auto pt-5">
+          <span className="flex w-full items-center justify-center rounded-xl bg-foreground py-2.5 text-sm font-semibold text-background transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+            View details
+          </span>
+        </div>
+      </div>
+    </Link>
   );
 };
 
