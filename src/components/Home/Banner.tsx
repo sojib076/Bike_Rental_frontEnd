@@ -1,75 +1,70 @@
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
-
+import { ArrowRight, Clock, ShieldCheck, Star } from "lucide-react";
+import { Link } from "react-router-dom";
 import SearchBar from "./Seacrchform";
 
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
+const stats = [
+    { value: "100+", label: "Bikes in fleet" },
+    { value: "24/7", label: "Pickup support" },
+    { value: "4.9", label: "Average rating" },
+];
+
 const Banner = () => {
-    useEffect(() => {
-        AOS.init({
-          duration: 800,
-          easing: "ease-in-out",
-          once: false,
-        });
-      }, []);
-    
     return (
-        <div className=" " id="top">
-           
-            <Carousel>
-                <CarouselContent>
-                    <CarouselItem>
-                        <div
-                            className="relative w-full lg:h-[70vh] h-[80vh]   bg-cover bg-center bg-no-repeat lg:mt-5"
-                            style={{ backgroundImage: "url('https://autobike.templaza.net/wp-content/uploads/2023/05/paul-kansonkho-1920.jpg')" }}
-                        >
-                            <div className="absolute inset-0 bg-black opacity-40 dark:bg-black dark:opacity-70"></div>
-                            <div className="relative lg:container mx-auto h-full flex items-center">
-                                <div className="lg:max-w-[90%] lg:p-6 p-5">
-                                    <div className="lg:w-[70%]">
-                                        <h1 
-                                            data-aos="fade-up"
-                                        
-                                        className=" btn-shine lg:text-xl text-sm font-extrabold text-center lg:text-left text-white dark:text-gray-300">
-                                            Need Bike For Short Time?
-                                        </h1>
-                                        <h2 
-                                            data-aos="fade-up"
-                                            data-aos-delay="200"
-                                            data-aos-duration="800"
-                                          
-                                        className="lg:text-5xl text-3xl font-extrabold text-center lg:text-left text-white dark:text-gray-300">
-                                            Rent A Bike Now ! 
-                                        </h2>
-                                        <p 
-                                            data-aos="fade-up"
-                                            data-aos-delay="400"
-                                            data-aos-duration="800"
-                                          
-                                        className="mt-4 text-lg text-center lg:text-left lg:w-[60%] text-white dark:text-gray-300">
-                                            Please call us for any kind of bike renting, we have 100+ bikes available for renting. Feel free to call us about any kind of information.
-                                        </p>
+        <section id="top" className="relative isolate min-h-[92vh] overflow-hidden bg-zinc-950">
+            <img
+                src="https://autobike.templaza.net/wp-content/uploads/2023/05/paul-kansonkho-1920.jpg"
+                alt=""
+                className="absolute inset-0 -z-20 h-full w-full object-cover opacity-60"
+            />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-zinc-950/20" />
+            <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-background to-transparent" />
+            <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-96 w-96 rounded-full bg-orange-500/30 blur-3xl" />
 
-                                      
-                                        <SearchBar
-                                        data-aos="fade-up"
-                                        data-aos-delay="600"
-                                        />
+            <div className="container flex min-h-[92vh] flex-col justify-center pb-24 pt-32">
+                <div className="max-w-2xl">
+                    <span data-aos="fade-up" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400" />
+                        Need a bike for a short time?
+                    </span>
+                    <h1
+                        data-aos="fade-up"
+                        data-aos-delay="100"
+                        className="mt-6 font-display text-5xl font-bold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
+                    >
+                        Ride the city <br />
+                        <span className="text-gradient">on your terms.</span>
+                    </h1>
+                    <p data-aos="fade-up" data-aos-delay="200" className="mt-6 max-w-lg text-lg leading-relaxed text-zinc-300">
+                        Over 100 well-maintained bikes ready to go. Book by the hour, pick up in minutes, and explore without limits.
+                    </p>
 
-                                       
-                                    </div>
-                                </div>
-                            </div>
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <SearchBar />
+                    </div>
+
+                    <div data-aos="fade-up" data-aos-delay="400" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-zinc-300">
+                        <Link to="/allbikes" className="group inline-flex items-center gap-1.5 font-semibold text-white">
+                            Browse all bikes
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                        <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-orange-400" /> Insured rides</span>
+                        <span className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-orange-400" /> Hourly pricing</span>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="500" className="mt-16 grid max-w-xl grid-cols-3 gap-4">
+                    {stats.map((s) => (
+                        <div key={s.label} className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+                            <p className="flex items-center gap-1 font-display text-2xl font-bold text-white sm:text-3xl">
+                                {s.value}
+                                {s.label === "Average rating" && <Star className="h-5 w-5 fill-orange-400 text-orange-400" />}
+                            </p>
+                            <p className="mt-1 text-xs text-zinc-400 sm:text-sm">{s.label}</p>
                         </div>
-
-                    </CarouselItem>
-                </CarouselContent>
-                <CarouselPrevious className="ml-[50px] text-white dark:text-gray-300" />
-                <CarouselNext className="mr-[50px] text-white dark:text-gray-300" />
-            </Carousel>
-        </div>
-
+                    ))}
+                </div>
+            </div>
+        </section>
     );
 };
 

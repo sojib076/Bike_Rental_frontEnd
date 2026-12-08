@@ -75,132 +75,128 @@ const BikeList = () => {
     
 
     return (
-        <div className=" dark:bg-gray-900 bg-gray-100 ">
-            <h1 className="lg:text-[40px] leading-[48px] font-semibold uppercase dark:text-white text-center">
-                Available Bikes
-            </h1>
+        <div className="min-h-screen bg-background pb-24 pt-28">
+            <div className="container">
+                <div className="max-w-2xl">
+                    <span className="eyebrow">Our fleet</span>
+                    <h1 className="section-title mt-4">Find your next ride</h1>
+                    <p className="mt-3 text-muted-foreground">
+                        Filter by brand or model, then pick the bike that fits your trip.
+                    </p>
+                </div>
 
-           <div className="lg:flex justify-between "> 
-            
-           <div className="flex flex-col lg:w-[30%] bg-white dark:bg-gray-800 p-6 gap-6 h-auto rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
-            <h3 className="text-2xl font-bold text-center text-gray-900 dark:text-gray-100 mb-4">Filter Motorcycles</h3>
+                <div className="mt-10 grid gap-8 lg:grid-cols-[280px_1fr]">
+                    <aside className="h-fit space-y-5 rounded-2xl border border-border bg-card p-6 shadow-soft lg:sticky lg:top-24">
+                        <h3 className="text-base font-semibold">Filters</h3>
 
-            
-            <div className="flex justify-around mb-4">
-                {["All", "Recently"].map((tab) => (
-                    <button
-                        key={tab}
-                       
-                        onClick={() => handleTabChange(tab)}
+                        <div className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+                            {["All", "Recently"].map((tab) => (
+                                <button
+                                    key={tab}
+                                    onClick={() => handleTabChange(tab)}
+                                    className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+                                        activeTab === tab
+                                            ? "bg-card text-foreground shadow"
+                                            : "text-muted-foreground hover:text-foreground"
+                                    }`}
+                                >
+                                    {tab === "Recently" ? "New" : tab}
+                                </button>
+                            ))}
+                        </div>
 
-                        className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
-                            activeTab === tab
-                                ? "bg-blue-900 text-white"
-                                : "bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
-                        } hover:bg-blue-500 hover:text-white`}
-                    >
-                        {tab}
-                    </button>
-                ))}
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Brand</label>
+                            <div className="relative">
+                                <FaMotorcycle className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                                <input
+                                    type="text"
+                                    name="brand"
+                                    value={filters.brand}
+                                    onChange={handleFilterChange}
+                                    onKeyDown={(e) => e.key === "Enter" && handleSearchClick()}
+                                    placeholder="e.g. Yamaha"
+                                    className="w-full rounded-xl border border-input bg-background py-2.5 pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Model</label>
+                            <div className="relative">
+                                <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                                <input
+                                    type="text"
+                                    name="model"
+                                    value={filters.model}
+                                    onChange={handleFilterChange}
+                                    onKeyDown={(e) => e.key === "Enter" && handleSearchClick()}
+                                    placeholder="e.g. R15"
+                                    className="w-full rounded-xl border border-input bg-background py-2.5 pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                                />
+                            </div>
+                        </div>
+
+                        <button
+                            onClick={handleSearchClick}
+                            className="w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
+                        >
+                            Apply filters
+                        </button>
+                    </aside>
+
+                    <div>
+                        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                            {isLoading
+                                ? Array(3)
+                                      .fill(0)
+                                      .map((_, index) => <BikeCardSkeleton key={index} />)
+                                : bikes?.map((bike: any) => (
+                                      <BikeCard
+                                          key={bike._id}
+                                          id={bike._id}
+                                          bikeName={bike.name}
+                                          imgageurl={bike.imgageurl}
+                                          quantity={bike.quantity}
+                                          description={bike.description}
+                                          brand={bike.brand}
+                                          model={bike.model}
+                                          year={bike.year}
+                                          maxSpeed={bike.cc}
+                                          price={bike.pricePerHour}
+                                          refetch={refetch}
+                                      />
+                                  ))}
+                        </div>
+
+                        {!isLoading && !bikes?.length && (
+                            <div className="rounded-2xl border border-dashed border-border p-16 text-center text-muted-foreground">
+                                No bikes match your filters.
+                            </div>
+                        )}
+
+                        <div className="mt-10 flex items-center justify-center gap-3">
+                            <button
+                                onClick={handlePreviousPage}
+                                disabled={page === 1}
+                                className="rounded-full border border-border px-5 py-2 text-sm font-medium transition hover:bg-accent disabled:pointer-events-none disabled:opacity-40"
+                            >
+                                ← Previous
+                            </button>
+                            <span className="text-sm text-muted-foreground">
+                                Page <span className="font-semibold text-foreground">{currentPage}</span> of {totalPages}
+                            </span>
+                            <button
+                                onClick={handleNextPage}
+                                disabled={currentPage === totalPages}
+                                className="rounded-full border border-border px-5 py-2 text-sm font-medium transition hover:bg-accent disabled:pointer-events-none disabled:opacity-40"
+                            >
+                                Next →
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-           
-            <div className="relative w-full md:w-auto">
-                <FaMotorcycle className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400" />
-                <input
-                    type="text"
-                    name="brand"
-                    value={filters.brand}
-                    onChange={handleFilterChange}
-                    placeholder="Filter by Brand"
-                    className="w-full md:w-64 pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500"
-                />
-            </div>
-
-            <div className="relative w-full md:w-auto">
-                <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400" />
-                <input
-                    type="text"
-                    name="model"
-                    value={filters.model}
-                    onChange={handleFilterChange}
-                    placeholder="Filter by Model"
-                    className="w-full md:w-64 pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500"
-                />
-            </div>
-
-            <button
-                onClick={handleSearchClick}
-                className="w-full md:w-64 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300 font-semibold"
-            >
-                Search
-            </button>
-
-        
-        </div>
-
-           
-          <div className="lg:w-[80%] mt-10 md:mt-10"> 
-
-          <div className="grid md:grid-cols-2 grid-cols-1 gap-10 
-            
-          lg:w-[90%] mx-auto ">
-                {isLoading
-                    ? Array(5)
-                          .fill(0)
-                          .map((_, index) => <BikeCardSkeleton key={index} />)
-                    : bikes?.map((bike: any) => (
-                          <BikeCard
-                              key={bike._id}
-                              id={bike._id}
-                              bikeName={bike.name}
-                              imgageurl={bike.imgageurl}
-                              quantity={bike.quantity}
-                              description={bike.description}
-                              brand={bike.brand}
-                              model={bike.model}
-                              year={bike.year}
-                              maxSpeed={bike.cc}
-                              price={bike.pricePerHour}
-                              refetch={refetch}
-                          />
-                      ))}
-
-                      
-            </div>
-            <div className="flex justify-center mt-5">
-                <button
-                    onClick={handlePreviousPage}
-                    disabled={page === 1}
-                    className="px-4 py-2 mx-2 bg-gray-200  hover:bg-gray-300 rounded
-
-                     disabled:opacity-50
-                     dark:bg-gray-800 dark:text-white
-                     
-                     "
-                >
-                    Previous
-                </button>
-                <button
-                    onClick={handleNextPage}
-                    disabled={currentPage === totalPages}
-                    
-                    className="px-4 py-2 mx-2 bg-gray-200 hover:bg-gray-300 rounded disabled:opacity-50
-                    dark:bg-gray-800 dark:text-white
-                    
-                    
-                    "
-                >
-                    Next
-                </button>
-            </div>
-          
-          </div>
-          
-           </div>
-
-        
-          
         </div>
     );
 };

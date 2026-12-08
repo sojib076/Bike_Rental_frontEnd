@@ -1,9 +1,6 @@
-.text-primary {
-  @apply text-gray-900; 
-}
 
 .text-second{
-  @apply text-gray-500; 
+  @apply text-muted-foreground;
 }
 
 .text-accent {
